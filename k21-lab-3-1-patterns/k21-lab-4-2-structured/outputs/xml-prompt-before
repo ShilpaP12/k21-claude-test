@@ -1,0 +1,6 @@
+HIGH — SQL injection via string concatenation of id into the query — use a parameterized query (e.g., db.query("SELECT * FROM users WHERE id = ?", [id]))
+MED — SELECT * returns all columns including potentially sensitive fields — select only needed columns explicitly
+MED — no validation/type-checking on id — validate it's the expected type (e.g., integer) before use
+LOW — missing error handling for the query call — wrap in try/catch or handle promise rejection
+LOW — function lacks a return type/JSDoc — add documentation for expected input/output shape
+LOW — missing semicolon after the function body's closing brace in original snippet — ensure consistent style

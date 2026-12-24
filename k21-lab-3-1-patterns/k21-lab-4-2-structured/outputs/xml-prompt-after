@@ -1,0 +1,5 @@
+- HIGH — SQL injection via string concatenation of `id` into the query — use a parameterized query (e.g., `db.query("SELECT * FROM users WHERE id = ?", [id])`)
+- MED — `SELECT *` exposes all columns, including potentially sensitive fields — select only the needed columns explicitly
+- MED — no validation/type-checking on `id` before use — validate type (e.g., integer) and reject malformed input
+- LOW — no error handling around the query call — wrap in try/catch or handle promise/callback errors
+- LOW — missing return type/JSDoc documentation — document expected input and output shape
